@@ -1,6 +1,6 @@
 # STODO
 
-Step-by-step operational planning: shared JSON contracts, React UI (`stodo-exec`), and a Tauri/Rust backend with an optional OpenAI pipeline.
+Step-by-step todo / operational planning: shared JSON contracts, React UI (`stodo-exec`), and a Tauri/Rust backend with an optional OpenAI pipeline.
 
 ## Repository layout
 
