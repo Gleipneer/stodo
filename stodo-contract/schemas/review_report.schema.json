@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stodo.local/schemas/review_report.schema.json",
+  "title": "ReviewReport",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "planId",
+    "schemaValid",
+    "missingSourceRefs",
+    "missingVerification",
+    "circularDependencies",
+    "lowConfidenceSteps",
+    "warnings",
+    "generatedAt"
+  ],
+  "properties": {
+    "planId": { "type": "string", "minLength": 1 },
+    "schemaValid": { "type": "boolean" },
+    "missingSourceRefs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "missingVerification": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "circularDependencies": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": { "type": "string", "minLength": 1 },
+        "minItems": 2
+      }
+    },
+    "lowConfidenceSteps": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "generatedAt": { "type": "string", "format": "date-time" }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "bundleId": "demo-bundle-001",
+  "items": [
+    {
+      "sourceId": "src-manifest",
+      "fileName": "source_manifest.json",
+      "fileType": "text",
+      "path": "sources/original/source_manifest.json",
+      "usedInPlan": true,
+      "extractedTextPath": "sources/extracted/source_manifest.txt"
+    },
+    {
+      "sourceId": "src-notes",
+      "fileName": "notes.md",
+      "fileType": "markdown",
+      "path": "sources/original/notes.md",
+      "usedInPlan": true,
+      "extractedTextPath": "sources/extracted/notes.txt"
+    }
+  ]
+}

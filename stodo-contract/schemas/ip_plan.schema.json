@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stodo.local/schemas/ip_plan.schema.json",
+  "title": "IpPlanDocument",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "planId",
+    "title",
+    "subnet",
+    "gateway",
+    "dnsServers",
+    "reservations",
+    "staticAssignments",
+    "notes",
+    "conflicts"
+  ],
+  "properties": {
+    "version": { "type": "string", "minLength": 1 },
+    "planId": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "subnet": { "type": "string", "minLength": 1 },
+    "gateway": { "type": "string", "minLength": 1 },
+    "dnsServers": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "dhcpRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end"],
+      "properties": {
+        "start": { "type": "string", "minLength": 1 },
+        "end": { "type": "string", "minLength": 1 }
+      }
+    },
+    "reservations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/reservation" }
+    },
+    "staticAssignments": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/assignment" }
+    },
+    "notes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "reservation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "ip"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "ip": { "type": "string", "minLength": 1 },
+        "mac": { "type": "string" },
+        "purpose": { "type": "string" }
+      }
+    },
+    "assignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "ip"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "ip": { "type": "string", "minLength": 1 },
+        "role": { "type": "string" },
+        "fqdn": { "type": "string" },
+        "notes": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

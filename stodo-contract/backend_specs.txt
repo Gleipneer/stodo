@@ -1,0 +1,29 @@
+Backend ska utgå från shared types som kanoniskt kontrakt.
+
+### Första versionen ska stödja:
+- load/save project metadata
+- load plan.json
+- load/save task_state.json
+- load source_manifest.json
+- load review_report.json
+- load ip_plan.json
+- skapa/exportera task_audit_bundle.zip
+
+### Viktigt:
+- Backend får gärna använda SQLite som index/state-lager men måste alltid kunna läsa/materialisera JSON-filer enligt file layout.
+- Rå JSON ska kunna sparas som sanning i databasen.
+- Frontend ska inte bindas hårt till SQL-specifika modeller.
+- Kontraktet är viktigare än transport och ORM.
+
+### Första versionen behöver inte:
+- full AI-analys
+- full PDF-extraktion
+- avancerad automation
+
+### Det räcker att backend:
+1. kan öppna ett projekt
+2. kan läsa artefakter
+3. kan spara task_state
+4. kan validera presence och grundstruktur
+5. kan paketera audit bundle
+

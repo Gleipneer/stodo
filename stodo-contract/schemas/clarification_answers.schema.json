@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stodo.local/schemas/clarification_answers.schema.json",
+  "title": "ClarificationAnswers",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["projectId", "answeredAt", "answers"],
+  "properties": {
+    "projectId": { "type": "string", "minLength": 1 },
+    "answeredAt": { "type": "string", "format": "date-time" },
+    "answers": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/answer" }
+    }
+  },
+  "$defs": {
+    "answer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["questionId", "answer"],
+      "properties": {
+        "questionId": { "type": "string", "minLength": 1 },
+        "answer": { "type": "string", "minLength": 1 },
+        "answeredBy": { "type": "string" }
+      }
+    }
+  }
+}

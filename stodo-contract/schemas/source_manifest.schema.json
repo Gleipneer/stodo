@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stodo.local/schemas/source_manifest.schema.json",
+  "title": "SourceManifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["bundleId", "items"],
+  "properties": {
+    "bundleId": { "type": "string", "minLength": 1 },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/sourceItem" }
+    }
+  },
+  "$defs": {
+    "sourceItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceId", "fileName", "fileType"],
+      "properties": {
+        "sourceId": { "type": "string", "minLength": 1 },
+        "fileName": { "type": "string", "minLength": 1 },
+        "fileType": {
+          "type": "string",
+          "enum": ["pdf", "image", "text", "markdown", "docx", "other"]
+        },
+        "sha256": { "type": "string" },
+        "path": { "type": "string", "minLength": 1 },
+        "usedInPlan": { "type": "boolean" },
+        "extractedTextPath": { "type": "string", "minLength": 1 },
+        "inlineText": { "type": "string" }
+      }
+    }
+  }
+}

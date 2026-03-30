@@ -1,0 +1,97 @@
+{
+  "version": "1.0",
+  "planId": "demo-plan-001",
+  "title": "STODO Demo Project",
+  "summary": "Minimal contract-valid project used to verify local import, persistence and export.",
+  "createdAt": "2026-03-30T08:00:00Z",
+  "sourceBundleId": "demo-bundle-001",
+  "assumptions": [
+    "The imported bundle follows the stodo-project zip structure."
+  ],
+  "blockers": [],
+  "steps": [
+    {
+      "id": "step-1",
+      "order": 1,
+      "title": "Inspect imported artifacts",
+      "description": "Verify that the bundle contains the required artifact files.",
+      "details": [
+        "Open the artifact list in Sources.",
+        "Confirm that plan.json and source_manifest.json are present."
+      ],
+      "commands": [
+        "Open Sources view"
+      ],
+      "verification": [
+        "The project shows at least two source files."
+      ],
+      "notes": [],
+      "dependsOn": [],
+      "sourceRefs": [
+        {
+          "sourceId": "src-manifest",
+          "label": "source_manifest.json"
+        }
+      ],
+      "confidence": 0.94,
+      "estimatedMinutes": 5,
+      "tags": [
+        "import",
+        "artifacts"
+      ]
+    },
+    {
+      "id": "step-2",
+      "order": 2,
+      "title": "Continue execution and capture notes",
+      "description": "Use the execution view to mark progress and add a note.",
+      "details": [
+        "Mark the step as done or in progress.",
+        "Add a user note to verify task_state persistence."
+      ],
+      "commands": [],
+      "verification": [
+        "The note appears in the active step and inspector."
+      ],
+      "notes": [],
+      "dependsOn": [
+        "step-1"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "src-notes",
+          "label": "notes.md"
+        }
+      ],
+      "confidence": 0.83,
+      "estimatedMinutes": 5,
+      "tags": [
+        "task-state"
+      ]
+    },
+    {
+      "id": "step-3",
+      "order": 3,
+      "title": "Export an audit bundle",
+      "description": "Create a zip bundle from the stored project and verify the exported contract files.",
+      "details": [
+        "Use the Export button in the top bar.",
+        "Confirm that the zip contains artifacts and sources."
+      ],
+      "commands": [],
+      "verification": [
+        "An audit zip is downloaded."
+      ],
+      "notes": [],
+      "dependsOn": [
+        "step-2"
+      ],
+      "sourceRefs": [],
+      "confidence": 0.7,
+      "estimatedMinutes": 4,
+      "tags": [
+        "export"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "planId": "demo-plan-001",
+  "updatedAt": "2026-03-30T08:15:00Z",
+  "stepStates": {
+    "step-1": {
+      "status": "done",
+      "checkedVerification": [
+        0
+      ],
+      "userNotes": [
+        "Artifacts were visible after first launch."
+      ],
+      "startedAt": "2026-03-30T08:05:00Z",
+      "completedAt": "2026-03-30T08:08:00Z"
+    },
+    "step-2": {
+      "status": "in_progress",
+      "checkedVerification": [],
+      "userNotes": []
+    },
+    "step-3": {
+      "status": "todo",
+      "checkedVerification": [],
+      "userNotes": []
+    }
+  },
+  "globalNotes": []
+}

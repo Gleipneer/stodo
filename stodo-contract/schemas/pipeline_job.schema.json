@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stodo.local/schemas/pipeline_job.schema.json",
+  "title": "PipelineJob",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["jobId", "projectId", "type", "status", "createdAt", "updatedAt"],
+  "properties": {
+    "jobId": { "type": "string", "minLength": 1 },
+    "projectId": { "type": "string", "minLength": 1 },
+    "type": {
+      "type": "string",
+      "enum": ["ingest", "extract", "analyze", "clarify", "critic", "synthesize", "validate", "export"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["queued", "running", "needs_clarification", "failed", "completed"]
+    },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "startedAt": { "type": "string", "format": "date-time" },
+    "finishedAt": { "type": "string", "format": "date-time" },
+    "progress": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "inputRefs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "outputRefs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "error": { "type": "string" }
+  }
+}

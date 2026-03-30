@@ -1,0 +1,14 @@
+stodo-project/
+  artifacts/
+    plan.json
+    task_state.json
+    source_manifest.json
+    review_report.json
+    ip_plan.json
+  sources/
+    original/
+      ...
+    extracted/
+      ...
+  exports/
+    task_audit_bundle.zip

@@ -1,0 +1,225 @@
+Bygg frontend för en desktop-first app som heter STODO = Step By Step To Do.
+
+MÅL
+STODO ska vara ett mycket lättanvänt system för att läsa, granska och följa AI-genererade steg-för-steg-planer från 0 till klart. Ingen chatkänsla. Ingen fluff. Ingen “AI-assistent” i UI:t. Appen ska kännas som ett skarpt verktyg för exekvering, granskning och struktur.
+
+KÄNSLA
+- sober
+- snabb
+- premium
+- lätt att förstå direkt
+- hög tydlighet
+- lugn, modern enterprise utility
+- mer Linear / GitHub Desktop / Apple split-view utility än Notion eller chatbot
+
+PRIMÄR ANVÄNDARE
+En person som har en uppgift med underlag (PDF, bilder, anteckningar, instruktioner) och vill:
+1. importera eller öppna en färdig AI-genererad planfil
+2. se en strukturerad steg-för-steg-manual
+3. bocka av steg
+4. se verifiering och källkoppling
+5. se om planen verkar otillräcklig eller osäker
+6. använda separata verktygsartefakter som t.ex. IP-plan
+
+TEKNISK RIKTNING
+Designa frontend så att den fungerar perfekt med:
+- Tauri
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- shadcn/ui eller motsvarande stabila primitives
+
+VIKTIGT
+Frontend ska byggas mot ett strikt datakontrakt.
+Du får inte hitta på ett eget domänlager som avviker från kontraktet nedan.
+Bygg typed models/interfaces som speglar kontraktet exakt.
+Bygg mockdata som följer kontraktet exakt.
+Frontend ska vara enkel att koppla mot riktig backend senare.
+
+SIDNAV / HUVUDYTOR
+Bygg vänster sidebar med exakt dessa sektioner:
+- Projects
+- Plan
+- Sources
+- Review
+- Tools
+- Settings
+
+TOPBAR
+Topbar ska innehålla:
+- STODO logotype/namn
+- aktivt projekt
+- import-knapp
+- validate-knapp
+- export-knapp
+- sökfält
+- settings-ikon
+
+LAYOUT
+Desktop layout:
+- vänster sidebar
+- central huvudyta
+- höger inspector panel
+
+Ingen överdesign.
+Ingen stor dashboard med irrelevanta widgets.
+Ingen “card soup”.
+Ingen massiv whitespace utan funktion.
+
+PLAN-VYN
+Detta är kärnan.
+
+Plan-vyn ska ha tre delar:
+1. step rail / steglista
+2. aktivt steg
+3. inspector
+
+STEP RAIL
+Varje steg ska visa:
+- ordningsnummer
+- titel
+- status
+- låg confidence-varning om relevant
+- blockerad-markering om relevant
+
+Visa progress högst upp:
+- total steps
+- done
+- in progress
+- blocked
+
+AKTIVT STEG
+Visa:
+- rubrik
+- beskrivning
+- details
+- commands
+- verification checklist
+- notes
+- dependencies
+- source refs summary
+- estimated minutes om det finns
+
+Knappar:
+- Mark as todo
+- Mark as in progress
+- Mark as done
+- Mark as blocked
+
+Användaren ska kunna:
+- bocka av verifieringspunkter
+- skriva egna stegnoter
+
+INSPECTOR
+I Plan-vyn ska inspector visa:
+- source refs
+- confidence
+- dependency info
+- metadata
+- user notes
+
+SOURCES-VYN
+Visa alla källor för projektet:
+- filnamn
+- filtyp
+- used in plan
+- hash om tillgängligt
+- extracted text-path om tillgängligt
+
+Bygg UI-kontrakt så att PDF-detaljer kan visas senare, men försök inte bygga full PDF-läsare nu.
+
+REVIEW-VYN
+Detta är audit-lagret.
+Visa tydligt:
+- schema valid / invalid
+- steps missing source refs
+- steps missing verification
+- circular dependencies
+- low confidence steps
+- warnings
+- blockers
+
+Om planen är svag ska det kännas direkt i UI:t.
+Detta får inte gömmas i små badges bara.
+
+TOOLS-VYN
+Tools ska vara separat från huvudplanen.
+Börja med första klassens stöd för:
+- IP Plan
+
+IP Plan-vyn ska visa:
+- title
+- subnet
+- gateway
+- dns servers
+- dhcp range
+- static assignments i tabell
+- reservations i tabell
+- conflicts tydligt
+- notes
+
+SETTINGS
+Enkel settings-yta.
+Visa endast relevanta och trovärdiga inställningar, t.ex.:
+- theme
+- compact mode
+- default open project behavior
+- inspector visibility
+- local storage location placeholder
+Ingen låtsasfunktionalitet.
+
+DESIGNSYSTEM
+Visuell riktning:
+- mörk neutral sidebar
+- ljus eller neutral content surface
+- diskreta borders
+- låg färgmättnad
+- tydlig typografi
+- statusfärger för todo / in progress / done / blocked
+- fokus på struktur över dekoration
+
+ANIMATION
+- mycket subtil
+- snabb
+- inte lekfull
+- inga “AI-glow effects”
+- inga stora motion transitions
+
+MAPPSTRUKTUR
+Skapa en tydlig frontendstruktur med:
+- pages/views
+- shared layout
+- components
+- types
+- mock data
+- loaders/adapters
+- empty states
+- error states
+
+KRAV PÅ LEVERANS
+Jag vill att du levererar ett körbart frontendutkast med:
+1. riktig navigation
+2. riktig layout
+3. typed TypeScript interfaces
+4. mockdata enligt kontraktet
+5. alla huvudvyer scaffoldade
+6. komponentstruktur som är lätt att koppla mot backend
+7. README som beskriver:
+   - arkitektur
+   - datakontrakt
+   - hur backend ska anslutas
+   - vilka filer som är kanoniska
+
+VIKTIGT
+Bygg inte en chatapp.
+Bygg inte ett allmänt PM-verktyg.
+Bygg inte en fluffig AI-skalapp.
+Bygg ett fokuserat steg-för-steg-system.
+
+FÖLJANDE KODBLOCK ÄR GEMENSAMT KONTRAKT
+Du måste använda dem exakt som sanning:
+- SHARED TYPES
+- SHARED SQLITE MODEL
+- SHARED FILE LAYOUT
+- SHARED UI RULES

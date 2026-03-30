@@ -1,0 +1,14 @@
+{
+  "planId": "demo-plan-001",
+  "schemaValid": true,
+  "missingSourceRefs": [
+    "step-3"
+  ],
+  "missingVerification": [],
+  "circularDependencies": [],
+  "lowConfidenceSteps": [
+    "step-3"
+  ],
+  "warnings": [],
+  "generatedAt": "2026-03-30T08:20:00Z"
+}

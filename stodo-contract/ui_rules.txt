@@ -1,0 +1,10 @@
+1. plan.json är kanonisk AI-plan och får inte muteras av frontend.
+2. task_state.json är användarens lokala status och får muteras.
+3. review_report.json är granskningsyta, inte arbetsyta.
+4. ip_plan.json är separat verktygsartefakt, inte del av planstegen.
+5. Alla steg i plan.json ska kunna renderas utan speciallogik utanför kontraktet.
+6. Frontend får inte hitta på domänfält som backend inte känner till.
+7. Backend får inte returnera annan struktur än shared types.
+8. All framtida utökning ska ske bakåtkompatibelt via optional fields.
+9. Originalkällor ska alltid kunna kopplas till source_manifest.
+10. Exporterbart audit-bundle ska alltid kunna byggas från projektets filer.

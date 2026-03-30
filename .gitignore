@@ -1,0 +1,45 @@
+# Secrets and local env (never commit)
+.env
+.env.*
+!.env.example
+
+# Rust
+**/target/
+
+# Node
+**/node_modules/
+**/dist/
+**/.vite/
+
+# Logs and caches
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# SQLite / local DB
+*.sqlite
+*.sqlite3
+*.db
+
+# Test / Playwright artifacts
+**/test-results/
+**/playwright-report/
+**/blob-report/
+**/playwright/.cache/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+*~
+
+# Coverage
+coverage/
+.nyc_output/
+
+# Tauri / misc build outputs
+**/*.app
+**/*.dmg
+**/*.msi
+**/*.exe

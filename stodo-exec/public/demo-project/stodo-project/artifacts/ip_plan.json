@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "planId": "demo-plan-001",
+  "title": "Demo IP Plan",
+  "subnet": "192.168.50.0/24",
+  "gateway": "192.168.50.1",
+  "dnsServers": [
+    "192.168.50.10"
+  ],
+  "dhcpRange": {
+    "start": "192.168.50.100",
+    "end": "192.168.50.150"
+  },
+  "reservations": [
+    {
+      "name": "printer",
+      "ip": "192.168.50.20",
+      "purpose": "Office printer"
+    }
+  ],
+  "staticAssignments": [
+    {
+      "name": "stodo-demo-host",
+      "ip": "192.168.50.10",
+      "role": "Demo service",
+      "fqdn": "demo.local"
+    }
+  ],
+  "notes": [
+    "Used to verify optional tool artifact rendering."
+  ],
+  "conflicts": []
+}
